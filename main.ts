@@ -5,14 +5,16 @@ import * as fs from "node:fs";
 // itself this morning, so the owner treats the payment as the workout
 // already done — the universe itself saying enough for one day. One
 // specific vivid detail (the renewal), a turn nobody sees coming,
-// and the payoff lands on the last few words.
+// and the payoff lands on the last few words. The line stays a plain
+// sentence a real person would actually say, grounded in a
+// recognisable reason: the charge hit, so the day is already won.
 const text =
   "My gym membership auto-renewed this morning, which I take as the universe saying I have already done enough for one day.";
 
 // Gate: one line, 1-200 characters, UTF-8, not only whitespace.
 // The line is 120 characters, all ASCII, so it is 120 bytes with no
-// trailing newline. ASCII-only is deliberate: byte count equals char
-// count, and a smaller text wins an exact tie on the leaderboard.
+// trailing newline — exactly what the gate counts. ASCII-only also
+// means a smaller text wins an exact tie on the leaderboard.
 if (text.length !== 120) {
   throw new Error(`Expected the 120-character excuse, got ${text.length}`);
 }
